@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Meu Cronograma Acadêmico</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div id="modalBackdrop" class="backdrop hidden"></div>
+
+<div id="subjectModal" class="modal hidden">
+  <div class="modal-head"><h3>Nova disciplina</h3><button data-close>×</button></div>
+  <div class="modal-body">
+    <input id="subjectName" placeholder="Nome da disciplina">
+    <input id="subjectTeacher" placeholder="Professor(a)">
+    <input id="subjectWorkload" placeholder="Carga horária">
+    <select id="subjectColor">
+      <option value="#6C5CE7">Roxo</option>
+      <option value="#2D7FF9">Azul</option>
+      <option value="#00A896">Verde</option>
+      <option value="#F0A23B">Laranja</option>
+      <option value="#E05263">Vermelho</option>
+    </select>
+  </div>
+  <div class="modal-actions"><button data-close>Cancelar</button><button id="saveSubject" class="primary">Salvar</button></div>
+</div>
+
+<div id="itemModal" class="modal hidden">
+  <div class="modal-head"><h3>Editar célula</h3><button data-close>×</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="itemId">
+    <input id="itemLesson" placeholder="Número da aula">
+    <input id="itemDate" type="date">
+    <textarea id="itemContent" placeholder="Conteúdo"></textarea>
+    <textarea id="itemStrategy" placeholder="Estratégias de ensino"></textarea>
+    <textarea id="itemAssessment" placeholder="Avaliação"></textarea>
+    <textarea id="itemBibliography" placeholder="Bibliografia"></textarea>
+    <select id="itemType">
+      <option value="aula">Aula</option>
+      <option value="atividade">Atividade</option>
+      <option value="prova">Prova</option>
+      <option value="seminario">Seminário</option>
+      <option value="evento">Evento</option>
+      <option value="tarefa">Tarefa</option>
+    </select>
+    <input id="itemPoints" type="number" step="0.1" placeholder="Pontos">
+  </div>
+  <div class="modal-actions"><button data-close>Cancelar</button><button id="saveItem" class="primary">Salvar alterações</button></div>
+</div>
+
+<div id="importModal" class="modal hidden">
+  <div class="modal-head"><h3>Importar cronograma</h3><button data-close>×</button></div>
+  <div class="modal-body">
+    <input type="file" id="scheduleFile" accept=".csv,.txt">
+    <select id="importSubject"></select>
+    <select id="importMode">
+      <option value="existing">Usar disciplina existente</option>
+      <option value="new">Criar nova disciplina</option>
+    </select>
+    <input id="newImportSubjectName" placeholder="Nome da nova disciplina" class="hidden">
+    <div class="info">
+      Nesta versão local, a importação automática funciona para TXT e CSV simples. PDF, DOCX e XLSX ficam disponíveis como arquivo selecionado, mas sem leitura automática.
+    </div>
+    <div id="importResult" class="info hidden"></div>
+  </div>
+  <div class="modal-actions"><button data-close>Cancelar</button><button id="analyzeFile" class="primary">Importar arquivo</button></div>
+</div>
+
+<div id="profileModal" class="modal hidden">
+  <div class="modal-head"><h3>Editar perfil</h3><button data-close>×</button></div>
+  <div class="modal-body">
+    <input id="profileName" placeholder="Nome">
+    <input id="profileInstitution" placeholder="Instituição">
+    <input id="profileCourse" placeholder="Curso">
+    <input id="profileSemester" placeholder="Semestre">
+    <input id="profilePeriod" placeholder="Período acadêmico">
+  </div>
+  <div class="modal-actions"><button data-close>Cancelar</button><button id="saveProfile" class="primary">Salvar perfil</button></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
